@@ -1,24 +1,14 @@
 # Nuage : Network Provider
 
 ## Questions:
+1. How to build and deploy standalone ManageIQ code
+    - How to trigger the code? (How to invoke the Nuage provider)
+    - How to test an end to end code by providing inputs and check the ManageIQ database
 
-1. Network Provider Code Flow
+2. Network provider architecture
+    - Is Nuage a stand alone network provider? or is it just one of the network providers of a CMS?
+    - How to figure out if Nuage is present or not from ManageIQ?
 
-   a. What is Code Flow  for adding Network Provider ?
-   
-   b. Inventory Collection 
-    - How to add to Database ?
-    - How to create Database Model ?
-    - How do Workers and Event Handlers operate ?
-
-2. What are the credentials for ManageIQ VM ?
-    - Is there any way to see live logs / database contents?
-
-3. MVC pattern details
-
-   a. How a MVC pattern is applied to Network Provider ?
-
-   b. How can a new provider be compiled and tested independently ?
    
 
 
