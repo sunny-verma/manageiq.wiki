@@ -12,7 +12,7 @@
 3.Coordinate to write views for Nuage PR
 
 4.Extra elements in Cloudforms db exclusive to Nuage
-
+   -Network Group , NetworkSubnet Network Port analogous calls in Nuage?
    
 
 
