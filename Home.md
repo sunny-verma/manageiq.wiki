@@ -12,7 +12,7 @@
 
 2. Creating PRs for DB Schema changes (BZs)
    - Extra elements in Cloudforms db exclusive to Nuage
-   - Network Group , NetworkSubnet, Network Port analogous calls in Nuage?
+   - Network Group, NetworkSubnet, Network Port analogous calls in Nuage?
 
 3. Coordinate to write views for Nuage PR
    - For new tables or new fields withing existing tables
