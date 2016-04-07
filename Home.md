@@ -9,6 +9,8 @@
     - Is Nuage a stand alone network provider? or is it just one of the network providers of a CMS?
     - How to figure out if Nuage is present or not from ManageIQ?
 
+3.Coordinate to write views for Nuage PR
+
    
 
 
