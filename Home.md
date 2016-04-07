@@ -4,7 +4,7 @@
 
 1. Hierarchy/Architecture
    - If different service (network) providers are available and a EMS uses one of them
-     - Is Nuage a stand alone network provider? or is it just one of the network providers of a CMS?
+     - Is Nuage a stand alone network provider? or is it just one of the network providers of a EMS?
    - For each service provider:
      - How to figure out which provider is selected/present from ManageIQ
        - Keystone database - identifying the network provider
