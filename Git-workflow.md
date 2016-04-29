@@ -18,7 +18,7 @@
 
  _git checkout your-branch_
 
- _git pull origin <your-branch>_
+ _git pull origin your-branch_
 
  _git rebase Nuage_dev_
 
