@@ -8,7 +8,7 @@ to connect to postgres
 vi /etc/postgresql/9.3/main/pg_hba.conf
 copy over the contents from sunny
 
-sudo apt-get install memchached
+sudo apt-get install memcached
 
 vi conf/database.yml change the username to root , password nuage1234
 sudo service postgresql restart
