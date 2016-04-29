@@ -2,24 +2,24 @@ Preferably, rebase against the dev branch before making any changes.
 Asssuming the dev branch is Nuage_dev
 
 Before committing to Nuage_dev, make sure you have an updated copy of this branch
-git checkout Nuage_dev
-git pull origin Nuage_dev
+_git checkout Nuage_dev_
+_git pull origin Nuage_dev_
 
 Now, rebase your local branch against Nuage_dev
-git checkout <your-branch>
-git pull origin <your-branch>
-git rebase Nuage_dev
+_git checkout <your-branch>_
+_git pull origin <your-branch>_
+_git rebase Nuage_dev_
 
 If you want to squash multiple commits 
-git merge-base <your-branch> Nuage_dev
+_git merge-base <your-branch> Nuage_dev_
 
 The above command spits out a hash code
-git rebase -i <hash-code>
+_git rebase -i <hash-code>_
 
 Pick your commit (usually the first) and say s against the other commits
 write a commit message deleting every other commit message
 
-git push -f origin <your-branch>  (after any rebase )
+_git push -f origin <your-branch>_  (after any rebase )
 
 On github raise a pull-request
 
