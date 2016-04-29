@@ -3,17 +3,11 @@ git config --global url."https://".insteadOf git://
 For Ubuntu , before bundle install run this command:
 
 sudo apt-get install cmake 
-
-
-to connect to postgres
-vi /etc/postgresql/9.3/main/pg_hba.conf
-copy over the contents from sunny
-
 sudo apt-get install memcached
 
-vi conf/database.yml change the username to root , password nuage1234
-sudo service postgresql restart
-then run ./bin/startup in the manageiq root folder
+
+
+sudo -u postgres psql
 
 create database vmdb_development;
 create user root;
@@ -37,3 +31,9 @@ host    all             all             127.0.0.1/32            trust
 host    all             all             ::1/128                 md5
 
 then sudo service postgresql restart
+ you should be able to conenct to database using :
+psql -U postgres -d vmdb_development -W (enter your password)
+
+./bin/setup
+bundle exec rails c
+rails server
