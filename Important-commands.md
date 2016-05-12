@@ -37,3 +37,11 @@ psql -U postgres -d vmdb_development -W (enter your password)
 ./bin/setup
 bundle exec rails c
 rails server
+
+
+in case you run into the es6-shim not installed error from invoking the UI with 
+bundle exec rails s -p 3003
+
+npm config set strict-ssl falsebundle exec rails s -p 3003
+npm config set registry "http://registry.npmjs.org/"
+npm --proxy http://global.proxy.alcatel-lucent.com:8000 install es6-shim 
