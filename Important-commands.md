@@ -8,6 +8,8 @@ sudo apt-get install memcached
 
 
 sudo -u postgres psql
+psql -U postgres -d vmdb_development -W
+
 
 create database vmdb_development;
 create user root;
