@@ -8,14 +8,15 @@ sudo apt-get install memcached
 
 
 sudo -u postgres psql   
-psql -U postgres -d vmdb_development -W  
+
 create database vmdb_development;   
 create user root;
-\password vmdb_development
+\password root
 nuage1234
 nuage1234
 ALTER USER root WITH SUPERUSER;
 grant all privileges on database vmdb_development to root;
+ALTER DATABASE vmdb_development OWNER TO root;
 
 change your vi /etc/postgresql/9.3/main/pg_hba.conf to 
  # Database administrative login by Unix domain socket
