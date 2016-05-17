@@ -46,3 +46,11 @@ bundle exec rails s -p 3003
 npm config set strict-ssl false  
 npm config set registry "http://registry.npmjs.org/"   
 npm --proxy http://global.proxy.alcatel-lucent.com:8000 install es6-shim 
+
+
+####Nuage VSD Managed Subnet creation ############
+neutron subnet-create <name of network> <CIDR block/netmask>
+--name <subnet name> --nuagenet <Subnet UUID from VSD>
+--net-partition <Enterprise or organization name on VSD>
+
+for ex: neutron subnet-create --name vsd_m_subnet2 <net-id> 10.70.46.0/24 --net-partition=Nuage_Partition --nuagenet=<vsd-subnet-id>
