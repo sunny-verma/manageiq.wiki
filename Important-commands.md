@@ -19,6 +19,7 @@ grant all privileges on database vmdb_development to root;
 ALTER DATABASE vmdb_development OWNER TO root;
 
 change your vi /etc/postgresql/9.3/main/pg_hba.conf to 
+```
  # Database administrative login by Unix domain socket
 local   all             postgres                                md5
 
@@ -30,7 +31,7 @@ local   all             all                                     trust
 host    all             all             127.0.0.1/32            trust
  # IPv6 local connections:
 host    all             all             ::1/128                 md5
-
+```
 then sudo service postgresql restart
  you should be able to conenct to database using :
 psql -U postgres -d vmdb_development -W (enter your password)
