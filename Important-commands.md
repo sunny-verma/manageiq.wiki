@@ -53,7 +53,11 @@ npm --proxy http://global.proxy.alcatel-lucent.com:8000 install es6-shim
 Also, in case you want to run evm ,   
 bundle exec rake evm:start   
 bundle exec rake evm:status     
-bundle exec rake evm:kill
+bundle exec rake evm:kill    
+
+There is a caveat if you are trying to reach Openstack from the console of ManageIQ, you need to install the following     
+sudo apt-get install python-neutronclient    
+sudo apt-get install python-keystoneclient     
 
 ####Nuage VSD Managed Subnet creation ############
 ```
