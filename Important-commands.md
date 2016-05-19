@@ -48,8 +48,12 @@ bundle exec rails s -p 3003 run the following command on the terminal
  
 npm config set strict-ssl false  
 npm config set registry "http://registry.npmjs.org/"   
-npm --proxy http://global.proxy.alcatel-lucent.com:8000 install es6-shim 
+npm --proxy http://global.proxy.alcatel-lucent.com:8000 install es6-shim    
 
+Also, in case you want to run evm ,   
+bundle exec rake evm:start   
+bundle exec rake evm:status     
+bundle exec rake evm:kill
 
 ####Nuage VSD Managed Subnet creation ############
 ```
