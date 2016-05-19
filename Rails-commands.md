@@ -9,6 +9,7 @@ def create_ems(name, protocol, hostname, port, version, userid, password)
 
   ems = ManageIQ::Providers::Nuage::NetworkManager.joins(:endpoints).where(:endpoints => {
                                                                                     :hostname =>hostname}).first
+  
   puts "Creating EMS for environment #{hostname}" unless ems
   ems ||= ManageIQ::Providers::Nuage::NetworkManager.new
   ems.update_attributes(attributes)
