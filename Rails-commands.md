@@ -22,5 +22,6 @@ end
 
 
 **For Openstack **   
- ems = ManageIQ::Providers::Openstack::NetworkManager.where(:id => 4).first   ems.with_provider_connection(:service => "Network", :tenant_name => 'admin') { |con| con.subnets.first.attributes }
+ ems = ManageIQ::Providers::Openstack::NetworkManager.where(:id => 4).first   ems.with_provider_connection(:service => "Network", :tenant_name => 'admin') { |con| con.subnets.first.attributes }    
+ems.with_provider_connection(:service => "Network", :tenant_name => 'admin') { |con| con.subnets.get("085dd2ca-2959-401c-b865-bb5a28db4eb8").attributes }
 
