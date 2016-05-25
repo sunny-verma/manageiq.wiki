@@ -17,3 +17,10 @@ def create_ems(name, protocol, hostname, port, version, userid, password)
 
   ems.update_authentication(:default => {:userid => userid, :password => password})
 end
+
+
+
+
+**For Openstack **   
+ ems = ManageIQ::Providers::Openstack::NetworkManager.where(:id => 4).first   ems.with_provider_connection(:service => "Network", :tenant_name => 'admin') { |con| con.subnets.first.attributes }
+
