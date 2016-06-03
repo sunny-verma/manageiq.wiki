@@ -16,9 +16,9 @@ def create_ems(name, protocol, hostname, port, version, userid, password)
   ems.save
 
   ems.update_authentication(:default => {:userid => userid, :password => password})
-end
+end  
 
-
+ems = create_ems("Nuage", "ssl", "192.0.2.104", "8443", "v4_0", "csproot", "csproot")  
 
 
 **For Openstack **   
