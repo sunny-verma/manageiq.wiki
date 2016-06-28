@@ -65,3 +65,14 @@ neutron subnet-create <name of network> <CIDR block/netmask> --name <subnet name
 
 for ex: neutron subnet-create --name vsd_m_subnet2 <net-id> 10.70.46.0/24 --net-partition=Nuage_Partition --nuagenet=<vsd-subnet-id>
 ```
+
+change .bowerrc for proxy issues:
+```
+$ cat .bowerrc 
+{
+  "directory": "vendor/assets/bower_components",
+  "registry": "https://bower.io",
+  "registry": "http://bower.herokuapp.com",
+  "strict-ssl": false
+}
+```
