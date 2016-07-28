@@ -34,3 +34,10 @@ pg_dump vmdb_database  > outfile -U root -W <enter> nuage1234
 
 resotring:
 psql dbname < infile
+
+For running CI tests, before merging to upstream master:
+Run bundle exec rake db:migrate RAILS_ENV=test
+Then, run the specific test with bundle exec rspec <path to file>
+
+
+
