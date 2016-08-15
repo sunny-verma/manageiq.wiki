@@ -1,3 +1,4 @@
+```
 def create_ems(name, protocol, hostname, port, version, userid, password)  
   attributes =      {:name                      => name + " " + hostname,  
                     :security_protocol     => protocol,  
@@ -20,21 +21,23 @@ end
 
 ems = create_ems("Nuage", "ssl", "192.0.2.104", "8443", "v4_0", "csproot", "csproot")  
 
-
+```
 **For Openstack **   
  ems = ManageIQ::Providers::Openstack::NetworkManager.where(:id => 4).first   ems.with_provider_connection(:service => "Network", :tenant_name => 'admin') { |con| con.subnets.first.attributes }    
 ems.with_provider_connection(:service => "Network", :tenant_name => 'admin') { |con| con.subnets.get("085dd2ca-2959-401c-b865-bb5a28db4eb8").attributes }
 
 For cleaning the database:
-rake evm:db:reset
+```rake evm:db:reset```
 
 for backup:
+```
 pg_dump dbname > outfile
 pg_dump vmdb_database  > outfile -U root -W <enter> nuage1234
-
+```
 resotring:
+```
 psql dbname < infile
-
+```
 For running CI tests, before merging to upstream master:
 Run bundle exec rake db:migrate RAILS_ENV=test
 Then, run the specific test with bundle exec rspec <path to file>
