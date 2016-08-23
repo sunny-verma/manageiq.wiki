@@ -10,7 +10,6 @@ def create_ems(name, protocol, hostname, port, version, userid, password)
 
   ems = ManageIQ::Providers::Nuage::NetworkManager.joins(:endpoints).where(:endpoints => {  
                                                                                     :hostname =>hostname}).first  
-  
   puts "Creating EMS for environment #{hostname}" unless ems  
   ems ||= ManageIQ::Providers::Nuage::NetworkManager.new  
   ems.update_attributes(attributes)  
@@ -24,7 +23,8 @@ ems = create_ems("Nuage", "ssl", "192.0.2.104", "8443", "v4_0", "csproot", "cspr
 ```
 **For Openstack **   
 ```
-ems = ManageIQ::Providers::Openstack::NetworkManager.where(:id => 4).first   
+ems = ManageIQ::Providers::Nuage::NetworkManager.where(:id => 1).first OR  
+ems = ManageIQ::Providers::Openstack::NetworkManager.where(:id => 4).first  
 
 ems.with_provider_connection(:service => "Network", :tenant_name => 'admin') { |con| con.subnets.first.attributes }    
 
