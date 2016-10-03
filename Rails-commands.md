@@ -44,7 +44,9 @@ psql dbname < infile
 ```
 For running CI tests, before merging to upstream master:
 Run bundle exec rake db:migrate RAILS_ENV=test
-Then, run the specific test with bundle exec rspec <path to file>
+Then, run the specific test with bundle exec rspec <path to file> bundle exec rspec
 
+
+For Travis CI test cases , use bundle exec rspec <path-to-file>
 
 
