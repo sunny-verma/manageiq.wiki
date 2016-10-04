@@ -37,7 +37,8 @@ host    all             all             ::1/128                 md5
 ```
 then sudo service postgresql restart
  you should be able to conenct to database using :
-psql -U postgres -d vmdb_development -W (enter your password)
+```psql -U postgres -d vmdb_development -W (enter your password)```
+
 
 #### Setting up ManageIQ and starting rails console
 
