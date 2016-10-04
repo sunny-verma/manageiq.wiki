@@ -1,3 +1,4 @@
+### Adding a new EMS through rails console
 ```
 def create_ems(name, protocol, hostname, port, version, userid, password)  
   attributes =      {:name                      => name + " " + hostname,  
@@ -30,7 +31,8 @@ ems.with_provider_connection(:service => "Network", :tenant_name => 'admin') { |
 
 ems.with_provider_connection(:service => "Network", :tenant_name => 'admin') { |con| con.subnets.get("085dd2ca-2959-401c-b865-bb5a28db4eb8").attributes }
 ```
-For cleaning the database:
+
+### Cleaning the database
 ```rake evm:db:reset```
 
 for backup:
@@ -38,15 +40,20 @@ for backup:
 pg_dump dbname > outfile
 pg_dump vmdb_database  > outfile -U root -W <enter> nuage1234
 ```
-resotring:
+### Restoring the database
 ```
 psql dbname < infile
 ```
-For running CI tests, before merging to upstream master:
+
+### Running CI tests before merging to upstream master
+
 Run bundle exec rake db:migrate RAILS_ENV=test
 Then, run the specific test with bundle exec rspec <path to file> bundle exec rspec
 
-
 For Travis CI test cases , use bundle exec rspec <path-to-file>
 
+### Enabling Fog Logs
+Under Adminstrator/EVM Configuration:
+In "Advanced" tab, change :level_fog: info to debug
 
+Then all logs will start showing up in log/fog.log
