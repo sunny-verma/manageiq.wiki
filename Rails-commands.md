@@ -53,7 +53,7 @@ Then, run the specific test with bundle exec rspec <path to file> bundle exec rs
 For Travis CI test cases , use bundle exec rspec <path-to-file>
 
 ### Enabling Fog Logs
-Under Adminstrator/EVM Configuration:
+Under Adminstrator/EVM Configuration:   
 In "Advanced" tab, change :level_fog: info to debug
 
 Then all logs will start showing up in log/fog.log
