@@ -1,3 +1,5 @@
+#### Setting up rails
+
 git config --global url."https://".insteadOf git://
 
 For Ubuntu , before bundle install run this command:
@@ -7,7 +9,7 @@ sudo apt-get install cmake
 sudo apt-get install memcached
 
 
-
+#### Setting up PostGRE SQL
 sudo -u postgres psql   
 ```
 create database vmdb_development;   
@@ -37,12 +39,14 @@ then sudo service postgresql restart
  you should be able to conenct to database using :
 psql -U postgres -d vmdb_development -W (enter your password)
 
-./bin/setup
+#### Setting up ManageIQ and starting rails console
+
+./bin/setup   
 bundle exec rails c
-rails server
 
+#### Error handling for rails server
 
-in case you run into the es6-shim not installed error from invoking the UI with 
+In case you run into the es6-shim not installed error from invoking the UI with 
 ```
 bundle exec rails s -p 3003
 ```
@@ -54,11 +58,13 @@ npm config set strict-ssl false
 npm config set registry "http://registry.npmjs.org/"   
 npm --proxy http://global.proxy.alcatel-lucent.com:8000 install es6-shim    
 
-Also, in case you want to run evm ,   
+
+#### Executing EVM
 bundle exec rake evm:start   
 bundle exec rake evm:status     
 bundle exec rake evm:kill    
 
+#### Accessing OpenStack from ManageIQ console
 There is a caveat if you are trying to reach Openstack from the console of ManageIQ, you need to install the following     
 sudo apt-get install python-neutronclient    
 sudo apt-get install python-keystoneclient     
@@ -79,4 +85,18 @@ $ cat .bowerrc
   "registry": "http://bower.herokuapp.com",
   "strict-ssl": false
 }
+```
+
+#### Enabling ports on OpenStack to enable FOG access
+Ports to enable:
+5000, 6080, 8004, 8080, 8122, 8773, 8774, 8776, 8777, 8888, 9292, 35357
+
+Command to enable ports:
+```
+sudo iptables -t nat -A PREROUTING -p tcp --destination-port 5000 -j DNAT --to-destination 10.0.0.10:5000
+```
+
+Command to access jumpbox from ManageIQ VM:
+```
+iptables -t nat -A OUTPUT -d 10.0.0.10 -j DNAT --to-destination 124.252.253.158
 ```
