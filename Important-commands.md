@@ -1,7 +1,8 @@
 git config --global url."https://".insteadOf git://
 
 For Ubuntu , before bundle install run this command:
-
+https://gorails.com/setup/ubuntu/14.10
+https://gorails.com/setup/ubuntu/16.04
 sudo apt-get install cmake 
 sudo apt-get install memcached
 
