@@ -49,7 +49,7 @@ bundle exec rails c
 
 In case you run into the es6-shim not installed error from invoking the UI with 
 ```
-bundle exec rails s -p 3003  or if you want a specific IP bundle exec rails s -p 3003 -b 192.168.122.101
+bundle exec rails s -p 3003
 ```
 run the following command on the terminal    
 ```
@@ -101,3 +101,11 @@ Command to access jumpbox from ManageIQ VM:
 ```
 iptables -t nat -A OUTPUT -d 10.0.0.10 -j DNAT --to-destination 124.252.253.158
 ```
+
+#### Start rails server and display UI on different machine
+
+If you want a specific IP   
+```bundle exec rails s -p 3003 -b 192.168.122.101```
+
+Tunnel to the specific IP from jumpbox/host-machine   
+```ssh -L 9020:192.168.122.101:3003 root@135.227.146.166```
