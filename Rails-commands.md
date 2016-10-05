@@ -1,4 +1,5 @@
 ### Adding a new EMS through rails console
+Defining new EMS   
 ```
 def create_ems(name, protocol, hostname, port, version, userid, password)  
   attributes =      {:name                      => name + " " + hostname,  
@@ -18,15 +19,22 @@ def create_ems(name, protocol, hostname, port, version, userid, password)
   
   ems.update_authentication(:default => {:userid => userid, :password => password})  
 end  
+```
 
+Adding Nuage Network Manager   
+```
 ems = create_ems("Nuage", "ssl", "192.0.2.104", "8443", "v4_0", "csproot", "csproot")  
 
-ems = ManageIQ::Providers::Nuage::NetworkManager.where(:id => 1).first
+ems = ManageIQ::Providers::Nuage::NetworkManager.where(:id => $id).first
 ```
-**For Openstack **   
-```
-ems = ManageIQ::Providers::Openstack::NetworkManager.where(:id => 4).first  
 
+Adding Openstack CMS      
+```
+ems = ManageIQ::Providers::Openstack::NetworkManager.where(:id => $id).first  
+```
+
+Verifying CMS addition
+```
 ems.with_provider_connection(:service => "Network", :tenant_name => 'admin') { |con| con.subnets.first.attributes }    
 
 ems.with_provider_connection(:service => "Network", :tenant_name => 'admin') { |con| con.subnets.get("085dd2ca-2959-401c-b865-bb5a28db4eb8").attributes }
