@@ -49,7 +49,7 @@ bundle exec rails c
 
 In case you run into the es6-shim not installed error from invoking the UI with 
 ```
-bundle exec rails s -p 3003
+bundle exec rails s -p 3003  or if you want a specific IP bundle exec rails s -p 3003 -b 192.168.122.101
 ```
 run the following command on the terminal    
 ```
