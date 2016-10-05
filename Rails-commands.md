@@ -24,6 +24,8 @@ end
 Adding Nuage Network Manager   
 ```
 ems = create_ems("Nuage", "ssl", "192.0.2.104", "8443", "v4_0", "csproot", "csproot")  
+or 
+ems = create_ems("Nuage", "ssl", "124.252.253.158", "8443", "v4_0", "csproot", "pur4-went")  
 
 ems = ManageIQ::Providers::Nuage::NetworkManager.where(:id => $id).first
 ```
