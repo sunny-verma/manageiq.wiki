@@ -1,12 +1,22 @@
 #### Setting up rails
 
-git config --global url."https://".insteadOf git://
+```git config --global url."https://".insteadOf git://```
 
-For Ubuntu , before bundle install run this command:
+For Ubuntu , before bundle install run this command:   
+```
 https://gorails.com/setup/ubuntu/14.10
+```
+or
+```
 https://gorails.com/setup/ubuntu/16.04
-sudo apt-get install cmake 
+```
+
+Then source   
+```
+source ~/.rvm/scripts/rvm
+sudo apt-get install cmake
 sudo apt-get install memcached
+```
 
 
 #### Setting up PostGRE SQL
