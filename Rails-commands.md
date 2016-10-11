@@ -2,7 +2,7 @@
 Defining new EMS   
 ```
 def create_ems(name, protocol, hostname, port, version, userid, password)  
-  attributes =      {:name                      => name,  
+  attributes =      {:name                 => name,  
                     :security_protocol     => protocol,  
                     :hostname              => hostname,  
                     :ipaddress             => hostname,  
