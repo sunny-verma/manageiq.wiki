@@ -57,10 +57,14 @@ psql dbname < infile
 
 ### Running CI tests before merging to upstream master
 
-Run bundle exec rake db:migrate RAILS_ENV=test
-Then, run the specific test with bundle exec rspec <path to file> bundle exec rspec
-
-For Travis CI test cases , use bundle exec rspec <path-to-file>
+Run 
+```
+bundle exec rake db:migrate RAILS_ENV=test
+```
+For running a specific test or a Travis CI test case, use
+```
+bundle exec rspec <path to file>
+```
 
 ### Enabling Fog Logs
 Under Adminstrator/EVM Configuration:   
