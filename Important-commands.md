@@ -69,6 +69,16 @@ npm config set strict-ssl false
 npm config set registry "http://registry.npmjs.org/"   
 npm --proxy http://global.proxy.alcatel-lucent.com:8000 install es6-shim    
 
+change .bowerrc for proxy issues:
+```
+$ cat .bowerrc 
+{
+  "directory": "vendor/assets/bower_components",
+  "registry": "https://bower.io",
+  "registry": "http://bower.herokuapp.com",
+  "strict-ssl": false
+}
+```
 
 #### Executing EVM
 bundle exec rake evm:start   
@@ -85,17 +95,6 @@ sudo apt-get install python-keystoneclient
 neutron subnet-create <name of network> <CIDR block/netmask> --name <subnet name> --nuagenet <Subnet UUID from VSD> --net-partition <Enterprise or organization name on VSD>
 
 for ex: neutron subnet-create --name vsd_m_subnet2 <net-id> 10.70.46.0/24 --net-partition=Nuage_Partition --nuagenet=<vsd-subnet-id>
-```
-
-change .bowerrc for proxy issues:
-```
-$ cat .bowerrc 
-{
-  "directory": "vendor/assets/bower_components",
-  "registry": "https://bower.io",
-  "registry": "http://bower.herokuapp.com",
-  "strict-ssl": false
-}
 ```
 
 #### Enabling ports on OpenStack to enable FOG access
